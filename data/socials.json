@@ -26,5 +26,12 @@
     "url": "https://www.youtube.com/@HochyArseKA",
     "icon": "fa-brands fa-youtube",
     "color": "#ff0000"
+  },
+  {
+    "name": "Twitch",
+    "handle": "hochyarseka",
+    "url": "https://www.twitch.tv/hochyarseka",
+    "icon": "fa-brands fa-twitch",
+    "color": "#9146ff"
   }
 ]
