@@ -464,15 +464,14 @@ body {
 body::before {
   content: "";
   position: fixed;
-  inset: -30%;
+  inset: -25%;
   z-index: -2;
   background:
-    radial-gradient(700px 700px at 15% 20%, rgba(79,140,255,0.55), transparent 55%),
-    radial-gradient(800px 800px at 85% 30%, rgba(122,92,255,0.45), transparent 55%),
-    radial-gradient(600px 600px at 50% 90%, rgba(46,204,113,0.35), transparent 55%),
-    radial-gradient(500px 500px at 80% 80%, rgba(255,120,80,0.25), transparent 55%);
-  filter: blur(60px) saturate(1.2);
-  animation: bgFloat 22s ease-in-out infinite alternate;
+    radial-gradient(650px 650px at 15% 20%, rgba(79,140,255,0.34), transparent 58%),
+    radial-gradient(750px 750px at 85% 30%, rgba(122,92,255,0.28), transparent 58%),
+    radial-gradient(550px 550px at 50% 90%, rgba(46,204,113,0.22), transparent 58%);
+  filter: blur(50px) saturate(1.1);
+  animation: bgFloat 24s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
@@ -482,33 +481,32 @@ body::after {
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
   pointer-events: none;
 }
 
 @keyframes bgFloat {
   0%   { transform: translate3d(0,0,0) scale(1); }
-  50%  { transform: translate3d(-5%, 4%, 0) scale(1.08); }
-  100% { transform: translate3d(5%, -4%, 0) scale(1); }
+  50%  { transform: translate3d(-4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(4%, -3%, 0) scale(1); }
 }
 
 /* Светлая тема */
 [data-theme="light"] body::before {
   background:
-    radial-gradient(700px 700px at 15% 20%, rgba(47,107,255,0.35), transparent 55%),
-    radial-gradient(800px 800px at 85% 30%, rgba(122,92,255,0.30), transparent 55%),
-    radial-gradient(600px 600px at 50% 90%, rgba(46,204,113,0.22), transparent 55%),
-    radial-gradient(500px 500px at 80% 80%, rgba(255,120,80,0.18), transparent 55%);
-  filter: blur(70px) saturate(1.1);
+    radial-gradient(650px 650px at 15% 20%, rgba(47,107,255,0.22), transparent 58%),
+    radial-gradient(750px 750px at 85% 30%, rgba(122,92,255,0.18), transparent 58%),
+    radial-gradient(550px 550px at 50% 90%, rgba(46,204,113,0.14), transparent 58%);
+  filter: blur(60px) saturate(1.05);
 }
 
 [data-theme="light"] body::after {
   background-image:
-    linear-gradient(rgba(20,30,60,0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20,30,60,0.06) 1px, transparent 1px);
+    linear-gradient(rgba(20,30,60,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,30,60,0.04) 1px, transparent 1px);
 }
 
 /* ============ MOBILE ============ */
