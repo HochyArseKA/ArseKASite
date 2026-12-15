@@ -177,20 +177,18 @@ body {
 }
 .sort-select:focus { outline: none; border-color: var(--accent); }
 
-.content {
-  flex: 1;
-  overflow-y: auto;
-  padding: 28px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
 .content > * {
   max-width: 1200px;
   margin-left: 0;
   margin-right: auto;
   width: 100%;
+}
+
+/* Футер — исключение: на всю ширину */
+.content > .site-footer {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .tab-content { display: none; animation: fadeSlide 0.3s ease; }
@@ -482,24 +480,23 @@ body::after {
 
 /* ============ FOOTER ============ */
 .site-footer {
-  margin-top: 32px;
+  margin-top: auto;
   flex-shrink: 0;
   background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-top: 1px solid var(--border);
   padding: 14px 20px;
   text-align: center;
   color: var(--text-muted);
   font-size: 0.78rem;
   letter-spacing: 0.02em;
   opacity: 0.75;
-  transition: opacity 0.2s, border-color 0.2s;
+  transition: opacity 0.2s;
   width: 100%;
+  max-width: none;      /* перебивает .content > * */
+  margin-left: 0;
+  margin-right: 0;      /* от левого до правого края */
 }
-.site-footer:hover {
-  opacity: 1;
-  border-color: var(--border-hover);
-}
+.site-footer:hover { opacity: 1; }
 
 /* ============ MOBILE ============ */
 @media (max-width: 768px) {
