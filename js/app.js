@@ -203,6 +203,8 @@ function openModal(item, type) {
     ).join('');
   } else {
     const fields = [
+      ['Разработчик', item.developer],
+      ['Издатель', item.publisher],
       ['Платформа', item.platform],
       ['Жанр', Array.isArray(item.genre) ? item.genre.join(', ') : item.genre],
     ];

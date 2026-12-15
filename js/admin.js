@@ -276,6 +276,8 @@ async function addGame() {
     year: num('g-year'),
     platform: document.getElementById('g-platform').value.trim(),
     genre: document.getElementById('g-genre').value.split(',').map(s => s.trim()).filter(Boolean),
+    developer: document.getElementById('g-developer').value.trim(),
+    publisher: document.getElementById('g-publisher').value.trim(),
     myRating: num('g-rating'),
     myComment: document.getElementById('g-comment').value.trim(),
     description: document.getElementById('g-desc').value.trim(),
@@ -292,7 +294,7 @@ async function addGame() {
 }
 
 function resetGameForm() {
-  clearForm(['g-title','g-id','g-year','g-platform','g-genre','g-rating','g-desc','g-comment','g-mc','g-steam','g-oc']);
+  clearForm(['g-title','g-id','g-year','g-platform','g-genre','g-developer','g-publisher','g-rating','g-desc','g-comment','g-mc','g-steam','g-oc']);
   removeCover('g');
 }
 
