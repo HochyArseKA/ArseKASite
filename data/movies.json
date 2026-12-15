@@ -1,23 +1,5 @@
 [
   {
-    "id": "br2049",
-    "title": "Бегущий по лезвию 2049",
-    "type": "movie",
-    "cover": "covers/br2049.jpg",
-    "year": 2017,
-    "director": "Дени Вильнёв",
-    "budget": "$150–185 млн",
-    "distributor": "Warner Bros.",
-    "myRating": 9,
-    "myComment": "Визуальный шедевр. Декард и Кей — идеальный дуэт.",
-    "description": "Офицер Кей из полиции Лос-Анджелеса раскрывает тайну, которая может обрушить всё, что осталось от общества.",
-    "externalRatings": {
-      "imdb": 8.0,
-      "rottenTomatoes": { "critics": 88, "audience": 88 },
-      "metacritic": 81
-    }
-  },
-  {
     "id": "breakingbad",
     "title": "Во все тяжкие",
     "type": "series",
@@ -30,7 +12,10 @@
     "description": "Учитель химии узнаёт о раке и решает заняться производством метамфетамина.",
     "externalRatings": {
       "imdb": 9.5,
-      "rottenTomatoes": { "critics": 96, "audience": 97 },
+      "rottenTomatoes": {
+        "critics": 96,
+        "audience": 97
+      },
       "metacritic": 99
     }
   }
