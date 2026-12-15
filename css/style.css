@@ -233,6 +233,8 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 18px;
+  max-width: 1200px;   /* или 1240px */
+  margin: 0 auto;      /* центрируем */
 }
 
 /* ============ CARD ============ */
