@@ -509,6 +509,18 @@ body::after {
     linear-gradient(90deg, rgba(20,30,60,0.04) 1px, transparent 1px);
 }
 
+/* ============ FOOTER ============ */
+.site-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  padding: 24px 0 8px;
+  opacity: 0.55;
+  letter-spacing: 0.02em;
+  transition: opacity 0.2s;
+}
+.site-footer:hover { opacity: 0.85; }
+
 /* ============ MOBILE ============ */
 @media (max-width: 768px) {
   .sidebar { width: 64px; padding: 16px 8px; }
