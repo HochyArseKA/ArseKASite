@@ -1,11 +1,37 @@
-let games = [];
-let movies = [];
-let socials = [];
+let games = [], movies = [], socials = [], about = {};
 let currentMovieFilter = 'all';
 let currentSort = 'year-desc';
 let searchQuery = '';
 
+/* ===== ТЕМА ===== */
+function initTheme() {
+  const btn = document.getElementById('theme-toggle');
+  const updateIcon = () => {
+    const theme = document.documentElement.getAttribute('data-theme');
+    btn.innerHTML = theme === 'dark'
+      ? '<i class="fa-solid fa-moon"></i>'
+      : '<i class="fa-solid fa-sun"></i>';
+  };
+  updateIcon();
+  btn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateIcon();
+  });
+}
+
+/* ===== ЗАГРУЗКА ===== */
+function showSkeletons() {
+  ['games-grid', 'movies-grid'].forEach(id => {
+    const el = document.getElementById(id);
+    el.innerHTML = Array(10).fill('<div class="skeleton"></div>').join('');
+  });
+}
+
 async function loadData() {
+  showSkeletons();
   const [g, m, a, s] = await Promise.all([
     fetch('data/games.json').catch(() => null),
     fetch('data/movies.json').catch(() => null),
@@ -14,25 +40,27 @@ async function loadData() {
   ]);
   games = g?.ok ? await g.json() : [];
   movies = m?.ok ? await m.json() : [];
-  const about = a?.ok ? await a.json() : {};
+  about = a?.ok ? await a.json() : {};
   socials = s?.ok ? await s.json() : [];
 
-  renderAbout(about);
+  renderAbout();
   renderGames();
   renderMovies();
   renderSocials();
 }
 
-function renderAbout(about) {
+function renderAbout() {
   document.getElementById('about-name').textContent = about.name || 'Имя не задано';
   document.getElementById('about-bio').textContent = about.bio || '';
-  const facts = document.getElementById('about-facts');
-  facts.innerHTML = (about.facts || []).map(f => `<li>${esc(f)}</li>`).join('');
+  document.getElementById('about-facts').innerHTML =
+    (about.facts || []).map(f => `<li>${esc(f)}</li>`).join('');
 }
 
-function createCard(item, type) {
+/* ===== КАРТОЧКА ===== */
+function createCard(item, type, index = 0) {
   const card = document.createElement('article');
   card.className = 'card';
+  card.style.animationDelay = `${Math.min(index * 35, 500)}ms`;
 
   const cover = item.cover || placeholder(item.title);
   const badge = type === 'movie'
@@ -49,7 +77,6 @@ function createCard(item, type) {
       <div class="meta"><span>${item.year || ''}</span></div>
     </div>
   `;
-
   card.addEventListener('click', () => openModal(item, type));
   return card;
 }
@@ -61,7 +88,6 @@ function placeholder(title) {
 function renderGames() {
   const grid = document.getElementById('games-grid');
   grid.innerHTML = '';
-
   let list = [...games];
   if (searchQuery) {
     const q = searchQuery.toLowerCase();
@@ -70,21 +96,17 @@ function renderGames() {
   list.sort((a, b) => (b.myRating || 0) - (a.myRating || 0));
 
   if (!list.length) { grid.innerHTML = '<div class="empty">Ничего не найдено</div>'; return; }
-  list.forEach(g => grid.appendChild(createCard(g, 'game')));
+  list.forEach((g, i) => grid.appendChild(createCard(g, 'game', i)));
 }
 
 function renderMovies() {
   const grid = document.getElementById('movies-grid');
   grid.innerHTML = '';
-
-  let list = movies.filter(m =>
-    currentMovieFilter === 'all' ? true : m.type === currentMovieFilter
-  );
+  let list = movies.filter(m => currentMovieFilter === 'all' ? true : m.type === currentMovieFilter);
   if (searchQuery) {
     const q = searchQuery.toLowerCase();
     list = list.filter(m => m.title.toLowerCase().includes(q));
   }
-
   const sorters = {
     'year-desc': (a, b) => (b.year || 0) - (a.year || 0),
     'year-asc': (a, b) => (a.year || 0) - (b.year || 0),
@@ -94,17 +116,14 @@ function renderMovies() {
   list.sort(sorters[currentSort]);
 
   if (!list.length) { grid.innerHTML = '<div class="empty">Ничего не найдено</div>'; return; }
-  list.forEach(m => grid.appendChild(createCard(m, 'movie')));
+  list.forEach((m, i) => grid.appendChild(createCard(m, 'movie', i)));
 }
 
 function renderSocials() {
   const grid = document.getElementById('socials-grid');
-  if (!socials.length) {
-    grid.innerHTML = '<div class="empty">Соцсети не добавлены</div>';
-    return;
-  }
-  grid.innerHTML = socials.map(s => `
-    <a class="social-card" href="${escAttr(s.url)}" target="_blank" rel="noopener">
+  if (!socials.length) { grid.innerHTML = '<div class="empty">Соцсети не добавлены</div>'; return; }
+  grid.innerHTML = socials.map((s, i) => `
+    <a class="social-card" href="${escAttr(s.url)}" target="_blank" rel="noopener" style="animation-delay:${i * 50}ms">
       <div class="social-icon" style="color:${escAttr(s.color || '#fff')}">
         <i class="${escAttr(s.icon || 'fa-solid fa-link')}"></i>
       </div>
@@ -116,6 +135,7 @@ function renderSocials() {
   `).join('');
 }
 
+/* ===== МОДАЛКА ===== */
 function openModal(item, type) {
   const body = document.getElementById('modal-body');
   const cover = item.cover || placeholder(item.title);
@@ -165,7 +185,7 @@ function openModal(item, type) {
     <div class="my-rating"><strong>Моя оценка:</strong> ★ ${item.myRating || '—'}/10</div>
     ${item.myComment ? `<div class="my-comment">«${esc(item.myComment)}»</div>` : ''}
     ${boxes.length ? `
-      <h3 style="margin-top:20px; margin-bottom:10px; font-size:1rem;">Внешние рейтинги</h3>
+      <h3 style="margin-top:20px;margin-bottom:10px;font-size:1rem;">Внешние рейтинги</h3>
       <div class="ratings-grid">
         ${boxes.map(b => `
           <div class="rating-box">
@@ -174,7 +194,6 @@ function openModal(item, type) {
           </div>`).join('')}
       </div>` : ''}
   `;
-
   document.getElementById('modal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -191,13 +210,12 @@ function esc(s) {
 }
 const escAttr = esc;
 
+/* ===== BOOT ===== */
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   loadData();
 
-  const titles = {
-    about: 'Обо мне', games: 'Игры', movies: 'Фильмы и сериалы', socials: 'Соцсети'
-  };
-
+  const titles = { about: 'Обо мне', games: 'Игры', movies: 'Фильмы и сериалы', socials: 'Соцсети' };
   document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
@@ -219,16 +237,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('sort-select').addEventListener('change', e => {
-    currentSort = e.target.value;
-    renderMovies();
+    currentSort = e.target.value; renderMovies();
   });
-
   document.getElementById('search-input').addEventListener('input', e => {
-    searchQuery = e.target.value.trim();
-    renderGames();
-    renderMovies();
+    searchQuery = e.target.value.trim(); renderGames(); renderMovies();
   });
-
   document.getElementById('modal-close').addEventListener('click', closeModal);
   document.getElementById('modal').addEventListener('click', e => {
     if (e.target.id === 'modal') closeModal();

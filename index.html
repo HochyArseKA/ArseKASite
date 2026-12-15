@@ -1,47 +1,40 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Моя автобиография</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    // Тема до отрисовки — чтобы не было вспышки
+    (function(){
+      const t = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
   <div class="app">
-    <!-- Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <i class="fa-solid fa-gamepad"></i>
+        <div class="logo-mark"><i class="fa-solid fa-gamepad"></i></div>
         <span>MyLife</span>
       </div>
       <nav class="sidebar-nav">
-        <button class="nav-item active" data-tab="about">
-          <i class="fa-solid fa-user"></i>
-          <span>Обо мне</span>
-        </button>
-        <button class="nav-item" data-tab="games">
-          <i class="fa-solid fa-gamepad"></i>
-          <span>Игры</span>
-        </button>
-        <button class="nav-item" data-tab="movies">
-          <i class="fa-solid fa-film"></i>
-          <span>Фильмы и сериалы</span>
-        </button>
-        <button class="nav-item" data-tab="socials">
-          <i class="fa-solid fa-share-nodes"></i>
-          <span>Соцсети</span>
-        </button>
+        <button class="nav-item active" data-tab="about"><i class="fa-solid fa-user"></i><span>Обо мне</span></button>
+        <button class="nav-item" data-tab="games"><i class="fa-solid fa-gamepad"></i><span>Игры</span></button>
+        <button class="nav-item" data-tab="movies"><i class="fa-solid fa-film"></i><span>Фильмы и сериалы</span></button>
+        <button class="nav-item" data-tab="socials"><i class="fa-solid fa-share-nodes"></i><span>Соцсети</span></button>
       </nav>
       <div class="sidebar-footer">
-        <a href="admin.html" class="nav-item admin-link">
-          <i class="fa-solid fa-lock"></i>
-          <span>Админка</span>
-        </a>
+        <button class="theme-toggle" id="theme-toggle" title="Сменить тему">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="admin.html" class="nav-item admin-link"><i class="fa-solid fa-lock"></i><span>Админка</span></a>
       </div>
     </aside>
 
-    <!-- Main -->
     <main class="main">
       <header class="topbar">
         <h1 id="page-title">Обо мне</h1>
@@ -60,21 +53,21 @@
       </header>
 
       <div class="content">
-        <!-- Обо мне -->
         <section id="tab-about" class="tab-content active">
           <div class="about-hero">
-            <h2 id="about-name"></h2>
-            <p id="about-bio"></p>
-            <ul id="about-facts" class="about-facts"></ul>
+            <div class="about-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+            <div>
+              <h2 id="about-name">Загрузка...</h2>
+              <p id="about-bio"></p>
+              <ul id="about-facts" class="about-facts"></ul>
+            </div>
           </div>
         </section>
 
-        <!-- Игры -->
         <section id="tab-games" class="tab-content">
           <div class="grid" id="games-grid"></div>
         </section>
 
-        <!-- Фильмы -->
         <section id="tab-movies" class="tab-content">
           <div class="filters">
             <button class="filter active" data-type="all">Все</button>
@@ -84,7 +77,6 @@
           <div class="grid" id="movies-grid"></div>
         </section>
 
-        <!-- Соцсети -->
         <section id="tab-socials" class="tab-content">
           <div class="socials-grid" id="socials-grid"></div>
         </section>
@@ -92,7 +84,6 @@
     </main>
   </div>
 
-  <!-- Modal -->
   <div class="modal" id="modal">
     <div class="modal-content">
       <button class="modal-close" id="modal-close">×</button>
