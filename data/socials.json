@@ -7,13 +7,6 @@
     "color": "#ffffff"
   },
   {
-    "name": "Telegram",
-    "handle": "@username",
-    "url": "https://t.me/username",
-    "icon": "fa-brands fa-telegram",
-    "color": "#2aabee"
-  },
-  {
     "name": "Steam",
     "handle": "ArseKA2ndAcc",
     "url": "https://steamcommunity.com/profiles/76561199047213795/",
