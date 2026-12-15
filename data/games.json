@@ -1,17 +1,1 @@
-[
-  {
-    "id": "witcher3",
-    "title": "The Witcher 3: Wild Hunt",
-    "cover": "covers/witcher3.jpg",
-    "year": 2015,
-    "platform": "PC",
-    "genre": ["RPG", "Open World"],
-    "myRating": 10,
-    "myComment": "Лучшая RPG всех времён. Атмосфера, сюжет, мир — всё на высшем уровне.",
-    "description": "Геральт из Ривии отправляется на поиски Цири, попутно втягиваясь в войну между Нильфгаардом и Северными королевствами.",
-    "externalRatings": {
-      "metacritic": 93,
-      "steam": 98
-    }
-  }
-]
+[]
