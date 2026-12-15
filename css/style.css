@@ -446,6 +446,20 @@ body {
   margin: 0;
 }
 
+/* Прижимаем поиск и сортировку к правому краю */
+.toolbar {
+  justify-content: space-between;
+}
+
+.toolbar .filters {
+  margin-right: auto;
+}
+
+/* На всякий случай: поиск и селект не растягиваются */
+.search-box {
+  flex: 0 1 320px;
+}
+
 /* ============ MOBILE ============ */
 @media (max-width: 768px) {
   .sidebar { width: 64px; padding: 16px 8px; }
