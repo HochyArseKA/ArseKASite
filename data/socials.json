@@ -19,5 +19,12 @@
     "url": "https://t.me/arsekacorner",
     "icon": "fa-brands fa-telegram",
     "color": "#2aabee"
+  },
+  {
+    "name": "YouTube",
+    "handle": "ARSEKA",
+    "url": "https://www.youtube.com/@HochyArseKA",
+    "icon": "fa-brands fa-youtube",
+    "color": "#ff0000"
   }
 ]
