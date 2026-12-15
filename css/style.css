@@ -482,17 +482,24 @@ body::after {
 
 /* ============ FOOTER ============ */
 .site-footer {
+  margin-top: 32px;
+  flex-shrink: 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
   text-align: center;
   color: var(--text-muted);
   font-size: 0.78rem;
-  padding: 24px 0 8px;
-  opacity: 0.55;
   letter-spacing: 0.02em;
-  transition: opacity 0.2s;
-  margin-top: auto;
-  flex-shrink: 0;
+  opacity: 0.75;
+  transition: opacity 0.2s, border-color 0.2s;
+  width: 100%;
 }
-.site-footer:hover { opacity: 0.85; }
+.site-footer:hover {
+  opacity: 1;
+  border-color: var(--border-hover);
+}
 
 /* ============ MOBILE ============ */
 @media (max-width: 768px) {
