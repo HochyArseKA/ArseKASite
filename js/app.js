@@ -1,7 +1,9 @@
 let games = [], movies = [], socials = [], about = {};
 let currentMovieFilter = 'all';
-let currentSort = 'year-desc';
-let searchQuery = '';
+let currentMovieSort = 'year-desc';
+let currentGameSort = 'rating-desc';
+let gamesSearch = '';
+let moviesSearch = '';
 
 /* ===== ТЕМА ===== */
 function initTheme() {
@@ -44,6 +46,7 @@ async function loadData() {
   socials = s?.ok ? await s.json() : [];
 
   renderAbout();
+  renderDescriptions();
   renderGames();
   renderMovies();
   renderSocials();
@@ -54,6 +57,15 @@ function renderAbout() {
   document.getElementById('about-bio').textContent = about.bio || '';
   document.getElementById('about-facts').innerHTML =
     (about.facts || []).map(f => `<li>${esc(f)}</li>`).join('');
+}
+
+function renderDescriptions() {
+  document.getElementById('games-description').textContent =
+    about.gamesDescription ||
+    'Здесь собраны игры, которые я прошёл. Нажми на любую карточку, чтобы увидеть мою оценку, комментарий и рейтинги.';
+  document.getElementById('movies-description').textContent =
+    about.moviesDescription ||
+    'Фильмы и сериалы, которые я посмотрел. Нажми на карточку, чтобы открыть подробности: режиссёр, бюджет, прокатчик и внешние рейтинги.';
 }
 
 /* ===== КАРТОЧКА ===== */
@@ -85,40 +97,66 @@ function placeholder(title) {
   return `https://placehold.co/300x450/1a1e25/8b93a1?text=${encodeURIComponent((title || 'No cover').slice(0, 20))}`;
 }
 
+/* ===== ИГРЫ ===== */
 function renderGames() {
   const grid = document.getElementById('games-grid');
   grid.innerHTML = '';
   let list = [...games];
-  if (searchQuery) {
-    const q = searchQuery.toLowerCase();
-    list = list.filter(g => g.title.toLowerCase().includes(q));
-  }
-  list.sort((a, b) => (b.myRating || 0) - (a.myRating || 0));
 
-  if (!list.length) { grid.innerHTML = '<div class="empty">Ничего не найдено</div>'; return; }
-  list.forEach((g, i) => grid.appendChild(createCard(g, 'game', i)));
-}
-
-function renderMovies() {
-  const grid = document.getElementById('movies-grid');
-  grid.innerHTML = '';
-  let list = movies.filter(m => currentMovieFilter === 'all' ? true : m.type === currentMovieFilter);
-  if (searchQuery) {
-    const q = searchQuery.toLowerCase();
-    list = list.filter(m => m.title.toLowerCase().includes(q));
+  if (gamesSearch) {
+    const q = gamesSearch.toLowerCase();
+    list = list.filter(g =>
+      g.title.toLowerCase().includes(q) ||
+      (g.platform || '').toLowerCase().includes(q) ||
+      (Array.isArray(g.genre) ? g.genre.join(' ') : (g.genre || '')).toLowerCase().includes(q)
+    );
   }
+
   const sorters = {
     'year-desc': (a, b) => (b.year || 0) - (a.year || 0),
     'year-asc': (a, b) => (a.year || 0) - (b.year || 0),
     'rating-desc': (a, b) => (b.myRating || 0) - (a.myRating || 0),
     'title': (a, b) => a.title.localeCompare(b.title, 'ru'),
   };
-  list.sort(sorters[currentSort]);
+  list.sort(sorters[currentGameSort]);
 
-  if (!list.length) { grid.innerHTML = '<div class="empty">Ничего не найдено</div>'; return; }
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty">${gamesSearch ? 'Ничего не найдено по запросу «' + esc(gamesSearch) + '»' : 'Игр пока нет'}</div>`;
+    return;
+  }
+  list.forEach((g, i) => grid.appendChild(createCard(g, 'game', i)));
+}
+
+/* ===== ФИЛЬМЫ ===== */
+function renderMovies() {
+  const grid = document.getElementById('movies-grid');
+  grid.innerHTML = '';
+  let list = movies.filter(m => currentMovieFilter === 'all' ? true : m.type === currentMovieFilter);
+
+  if (moviesSearch) {
+    const q = moviesSearch.toLowerCase();
+    list = list.filter(m =>
+      m.title.toLowerCase().includes(q) ||
+      (m.director || '').toLowerCase().includes(q)
+    );
+  }
+
+  const sorters = {
+    'year-desc': (a, b) => (b.year || 0) - (a.year || 0),
+    'year-asc': (a, b) => (a.year || 0) - (b.year || 0),
+    'rating-desc': (a, b) => (b.myRating || 0) - (a.myRating || 0),
+    'title': (a, b) => a.title.localeCompare(b.title, 'ru'),
+  };
+  list.sort(sorters[currentMovieSort]);
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty">${moviesSearch ? 'Ничего не найдено по запросу «' + esc(moviesSearch) + '»' : 'Фильмов пока нет'}</div>`;
+    return;
+  }
   list.forEach((m, i) => grid.appendChild(createCard(m, 'movie', i)));
 }
 
+/* ===== СОЦСЕТИ ===== */
 function renderSocials() {
   const grid = document.getElementById('socials-grid');
   if (!socials.length) { grid.innerHTML = '<div class="empty">Соцсети не добавлены</div>'; return; }
@@ -227,21 +265,65 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.querySelectorAll('.filter').forEach(btn => {
+  // Фильтры фильмов
+  document.querySelectorAll('.filter[data-type]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.filter[data-type]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       currentMovieFilter = btn.dataset.type;
       renderMovies();
     });
   });
 
+  // Сортировка игр (кнопки-фильтры)
+  document.querySelectorAll('.filter[data-game-sort]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter[data-game-sort]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentGameSort = btn.dataset.gameSort;
+      renderGames();
+    });
+  });
+
+  // Сортировка фильмов (select)
   document.getElementById('sort-select').addEventListener('change', e => {
-    currentSort = e.target.value; renderMovies();
+    currentMovieSort = e.target.value;
+    renderMovies();
   });
-  document.getElementById('search-input').addEventListener('input', e => {
-    searchQuery = e.target.value.trim(); renderGames(); renderMovies();
+
+  // Поиск по играм
+  const gamesSearchInput = document.getElementById('games-search');
+  const gamesSearchClear = document.getElementById('games-search-clear');
+  gamesSearchInput.addEventListener('input', e => {
+    gamesSearch = e.target.value.trim();
+    gamesSearchClear.classList.toggle('visible', gamesSearch.length > 0);
+    renderGames();
   });
+  gamesSearchClear.addEventListener('click', () => {
+    gamesSearch = '';
+    gamesSearchInput.value = '';
+    gamesSearchClear.classList.remove('visible');
+    renderGames();
+    gamesSearchInput.focus();
+  });
+
+  // Поиск по фильмам
+  const moviesSearchInput = document.getElementById('movies-search');
+  const moviesSearchClear = document.getElementById('movies-search-clear');
+  moviesSearchInput.addEventListener('input', e => {
+    moviesSearch = e.target.value.trim();
+    moviesSearchClear.classList.toggle('visible', moviesSearch.length > 0);
+    renderMovies();
+  });
+  moviesSearchClear.addEventListener('click', () => {
+    moviesSearch = '';
+    moviesSearchInput.value = '';
+    moviesSearchClear.classList.remove('visible');
+    renderMovies();
+    moviesSearchInput.focus();
+  });
+
+  // Модалка
   document.getElementById('modal-close').addEventListener('click', closeModal);
   document.getElementById('modal').addEventListener('click', e => {
     if (e.target.id === 'modal') closeModal();

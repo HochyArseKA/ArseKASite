@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
-    // Тема до отрисовки — чтобы не было вспышки
     (function(){
       const t = localStorage.getItem('theme') || 'dark';
       document.documentElement.setAttribute('data-theme', t);
@@ -38,18 +37,6 @@
     <main class="main">
       <header class="topbar">
         <h1 id="page-title">Обо мне</h1>
-        <div class="topbar-actions">
-          <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input id="search-input" type="text" placeholder="Поиск...">
-          </div>
-          <select id="sort-select" class="sort-select">
-            <option value="year-desc">Год ↓</option>
-            <option value="year-asc">Год ↑</option>
-            <option value="rating-desc">Оценка ↓</option>
-            <option value="title">По названию</option>
-          </select>
-        </div>
       </header>
 
       <div class="content">
@@ -65,14 +52,42 @@
         </section>
 
         <section id="tab-games" class="tab-content">
+          <p class="tab-description" id="games-description"></p>
+          <div class="toolbar">
+            <div class="filters">
+              <button class="filter active" data-game-sort="rating-desc">Оценка ↓</button>
+              <button class="filter" data-game-sort="year-desc">Год ↓</button>
+              <button class="filter" data-game-sort="year-asc">Год ↑</button>
+              <button class="filter" data-game-sort="title">По названию</button>
+            </div>
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="games-search" type="text" placeholder="Поиск по играм...">
+              <button class="search-clear" id="games-search-clear" title="Очистить"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          </div>
           <div class="grid" id="games-grid"></div>
         </section>
 
         <section id="tab-movies" class="tab-content">
-          <div class="filters">
-            <button class="filter active" data-type="all">Все</button>
-            <button class="filter" data-type="movie">Фильмы</button>
-            <button class="filter" data-type="series">Сериалы</button>
+          <p class="tab-description" id="movies-description"></p>
+          <div class="toolbar">
+            <div class="filters">
+              <button class="filter active" data-type="all">Все</button>
+              <button class="filter" data-type="movie">Фильмы</button>
+              <button class="filter" data-type="series">Сериалы</button>
+            </div>
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="movies-search" type="text" placeholder="Поиск по фильмам и сериалам...">
+              <button class="search-clear" id="movies-search-clear" title="Очистить"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <select id="sort-select" class="sort-select">
+              <option value="year-desc">Год ↓</option>
+              <option value="year-asc">Год ↑</option>
+              <option value="rating-desc">Оценка ↓</option>
+              <option value="title">По названию</option>
+            </select>
           </div>
           <div class="grid" id="movies-grid"></div>
         </section>

@@ -395,22 +395,26 @@ async function deleteSocial(idx) {
   } catch (e) { socials = backup; showStatus('Ошибка: ' + e.message, 'error'); }
 }
 
+function fillAbout() {
+  document.getElementById('a-name').value = about.name || '';
+  document.getElementById('a-bio').value = about.bio || '';
+  document.getElementById('a-facts').value = (about.facts || []).join('\n');
+  document.getElementById('a-games-desc').value = about.gamesDescription || '';
+  document.getElementById('a-movies-desc').value = about.moviesDescription || '';
+}
+
 async function saveAbout() {
   const newAbout = {
     name: document.getElementById('a-name').value.trim(),
     bio: document.getElementById('a-bio').value.trim(),
     facts: document.getElementById('a-facts').value.split('\n').map(s => s.trim()).filter(Boolean),
+    gamesDescription: document.getElementById('a-games-desc').value.trim(),
+    moviesDescription: document.getElementById('a-movies-desc').value.trim(),
   };
   try {
     await ghPut('data/about.json', newAbout, 'Update about');
     about = newAbout; showStatus('Сохранено', 'success');
   } catch (e) { showStatus('Ошибка: ' + e.message, 'error'); }
-}
-
-function fillAbout() {
-  document.getElementById('a-name').value = about.name || '';
-  document.getElementById('a-bio').value = about.bio || '';
-  document.getElementById('a-facts').value = (about.facts || []).join('\n');
 }
 
 /* ============ RENDER ============ */

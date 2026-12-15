@@ -126,10 +126,32 @@ body {
 .topbar h1 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
 .topbar-actions { display: flex; gap: 10px; align-items: center; }
 
+.tab-description {
+  max-width: 760px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-bottom: 20px;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+  animation: fadeSlide 0.35s ease;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.toolbar .filters { margin-bottom: 0; }
+
 .search-box {
   display: flex; align-items: center; gap: 8px;
   background: var(--bg-elev2); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 7px 12px; min-width: 220px;
+  border-radius: var(--radius); padding: 7px 12px;
+  min-width: 240px; flex: 1; max-width: 360px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -138,6 +160,13 @@ body {
   background: transparent; border: none; outline: none;
   color: var(--text); font-size: 0.9rem; width: 100%;
 }
+.search-clear {
+  background: transparent; border: none; color: var(--text-muted);
+  cursor: pointer; padding: 2px 4px; border-radius: 50%;
+  display: none; font-size: 0.8rem; transition: color 0.2s;
+}
+.search-clear:hover { color: var(--text); }
+.search-clear.visible { display: flex; align-items: center; justify-content: center; }
 
 .sort-select {
   background: var(--bg-elev2); border: 1px solid var(--border);
@@ -394,13 +423,16 @@ body {
   .nav-item { justify-content: center; padding: 12px 0; }
   .nav-item.active::before { display: none; }
   .theme-toggle { font-size: 0.85rem; }
-  .topbar { padding: 14px 16px; flex-wrap: wrap; }
+  .topbar { padding: 14px 16px; }
   .topbar-actions { width: 100%; }
-  .search-box { flex: 1; min-width: 0; }
+  .search-box { min-width: 0; max-width: none; flex: 1 1 100%; }
   .content { padding: 16px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
   .about-hero { flex-direction: column; padding: 22px; }
   .modal-content { padding: 20px; }
   .modal-hero { flex-direction: column; }
   .modal-hero img { width: 140px; margin: 0 auto; }
+  .toolbar { gap: 8px; }
+  .sort-select { flex: 1; }
+  .tab-description { font-size: 0.88rem; padding-left: 10px; }
 }
