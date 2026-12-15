@@ -176,7 +176,19 @@ body {
 }
 .sort-select:focus { outline: none; border-color: var(--accent); }
 
-.content { flex: 1; overflow-y: auto; padding: 28px; }
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px;
+  width: 100%;
+}
+
+.content > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
 
 .tab-content { display: none; animation: fadeSlide 0.3s ease; }
 .tab-content.active { display: block; }
