@@ -194,6 +194,8 @@ function openModal(item, type) {
       ['Тип', item.type === 'series' ? 'Сериал' : 'Фильм'],
       ['Режиссёр', item.director],
       ['Бюджет', item.budget],
+      ['Сборы', item.boxOffice],
+      ['Длительность', item.runtime ? `${item.runtime} мин` : ''],
       ['Прокатчик', item.distributor],
     ];
     extra = fields.filter(([, v]) => v).map(([k, v]) =>

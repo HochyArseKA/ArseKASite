@@ -334,6 +334,8 @@ async function addMovie() {
     year: num('m-year'),
     director: document.getElementById('m-director').value.trim(),
     budget: document.getElementById('m-budget').value.trim(),
+    boxOffice: document.getElementById('m-boxoffice').value.trim(),
+    runtime: num('m-runtime'),
     distributor: document.getElementById('m-distributor').value.trim(),
     myRating: num('m-rating'),
     myComment: document.getElementById('m-comment').value.trim(),
@@ -351,7 +353,7 @@ async function addMovie() {
 }
 
 function resetMovieForm() {
-  clearForm(['m-title','m-id','m-year','m-director','m-budget','m-distributor','m-rating','m-desc','m-comment','m-imdb','m-rt-c','m-rt-a','m-mc']);
+  clearForm(['m-title','m-id','m-year','m-director','m-budget','m-boxoffice','m-runtime','m-distributor','m-rating','m-desc','m-comment','m-imdb','m-rt-c','m-rt-a','m-mc']);
   removeCover('m');
 }
 
