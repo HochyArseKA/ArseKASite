@@ -490,13 +490,11 @@ body::after {
   font-size: 0.78rem;
   letter-spacing: 0.02em;
   opacity: 0.75;
-  transition: opacity 0.2s;
   width: 100%;
   max-width: none;      /* перебивает .content > * */
   margin-left: 0;
   margin-right: 0;      /* от левого до правого края */
 }
-.site-footer:hover { opacity: 1; }
 
 /* ============ MOBILE ============ */
 @media (max-width: 768px) {
