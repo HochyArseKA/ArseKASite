@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обо мне</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 id="site-title">Обо мне</h1>
+      <nav>
+        <button class="tab active" data-tab="about">Обо мне</button>
+        <button class="tab" data-tab="games">Игры</button>
+        <button class="tab" data-tab="movies">Фильмы и сериалы</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-about" class="tab-content active">
+      <div class="about-card">
+        <h2 id="about-name"></h2>
+        <p id="about-bio"></p>
+        <ul id="about-facts"></ul>
+      </div>
+    </section>
+
+    <section id="tab-games" class="tab-content">
+      <div class="grid" id="games-grid"></div>
+    </section>
+
+    <section id="tab-movies" class="tab-content">
+      <div class="filters">
+        <button class="filter active" data-type="all">Все</button>
+        <button class="filter" data-type="movie">Фильмы</button>
+        <button class="filter" data-type="series">Сериалы</button>
+        <select id="sort-select">
+          <option value="year-desc">Год ↓</option>
+          <option value="year-asc">Год ↑</option>
+          <option value="rating-desc">Моя оценка ↓</option>
+          <option value="title">По названию</option>
+        </select>
+      </div>
+      <div class="grid" id="movies-grid"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

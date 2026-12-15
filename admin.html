@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админка</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .admin-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .admin-section h2 { margin-bottom: 16px; }
+    .form-row { margin-bottom: 12px; }
+    .form-row label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .form-row input, .form-row textarea, .form-row select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .form-row textarea { min-height: 80px; resize: vertical; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-secondary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-danger { background: #e5484d; }
+    .btn-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .item-list { margin-top: 16px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--bg);
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .item-row .actions { display: flex; gap: 6px; }
+    .item-row button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .status {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status.success { background: rgba(46, 204, 113, 0.15); border: 1px solid #2ecc71; display: block; }
+    .status.error { background: rgba(231, 76, 60, 0.15); border: 1px solid #e74c3c; display: block; }
+    @media (max-width: 600px) {
+      .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Админка</h1>
+      <nav>
+        <a href="index.html" class="tab" style="text-decoration:none; display:inline-block;">← На сайт</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-container">
+    <div class="status" id="status"></div>
+
+    <!-- Настройки GitHub -->
+    <div class="admin-section">
+      <h2>🔑 Настройки GitHub</h2>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 16px;">
+        Нужен Personal Access Token с правом <code>repo</code>. Токен хранится только в твоём браузере (localStorage).
+      </p>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>GitHub username</label>
+          <input id="gh-user" placeholder="username">
+        </div>
+        <div class="form-row">
+          <label>Название репозитория</label>
+          <input id="gh-repo" placeholder="my-autobiography">
+        </div>
+        <div class="form-row">
+          <label>Ветка</label>
+          <input id="gh-branch" value="main">
+        </div>
+        <div class="form-row">
+          <label>Personal Access Token</label>
+          <input id="gh-token" type="password" placeholder="ghp_...">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="saveGhSettings()">Сохранить настройки</button>
+      </div>
+    </div>
+
+    <!-- Добавление игры -->
+    <div class="admin-section">
+      <h2>🎮 Добавить игру</h2>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Название *</label>
+          <input id="g-title">
+        </div>
+        <div class="form-row">
+          <label>ID (латиницей, для файла) *</label>
+          <input id="g-id" placeholder="witcher3">
+        </div>
+        <div class="form-row">
+          <label>Год</label>
+          <input id="g-year" type="number">
+        </div>
+        <div class="form-row">
+          <label>Платформа</label>
+          <input id="g-platform" placeholder="PC / PS5">
+        </div>
+        <div class="form-row">
+          <label>Жанры (через запятую)</label>
+          <input id="g-genre" placeholder="RPG, Open World">
+        </div>
+        <div class="form-row">
+          <label>Моя оценка (1–10)</label>
+          <input id="g-rating" type="number" min="1" max="10">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>URL обложки</label>
+        <input id="g-cover" placeholder="covers/witcher3.jpg">
+      </div>
+      <div class="form-row">
+        <label>Описание</label>
+        <textarea id="g-desc"></textarea>
+      </div>
+      <div class="form-row">
+        <label>Мой комментарий</label>
+        <textarea id="g-comment"></textarea>
+      </div>
+      <div class="form-grid-3">
+        <div class="form-row">
+          <label>Metacritic</label>
+          <input id="g-mc" type="number">
+        </div>
+        <div class="form-row">
+          <label>Steam (%)</label>
+          <input id="g-steam" type="number">
+        </div>
+        <div class="form-row">
+          <label>OpenCritic</label>
+          <input id="g-oc" type="number">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="addGame()">Добавить игру</button>
+      </div>
+      <div class="item-list" id="games-list"></div>
+    </div>
+
+    <!-- Добавление фильма/сериала -->
+    <div class="admin-section">
+      <h2>🎬 Добавить фильм / сериал</h2>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Название *</label>
+          <input id="m-title">
+        </div>
+        <div class="form-row">
+          <label>ID (латиницей) *</label>
+          <input id="m-id" placeholder="bladerunner2049">
+        </div>
+        <div class="form-row">
+          <label>Тип *</label>
+          <select id="m-type">
+            <option value="movie">Фильм</option>
+            <option value="series">Сериал</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Год</label>
+          <input id="m-year" type="number">
+        </div>
+        <div class="form-row">
+          <label>Режиссёр</label>
+          <input id="m-director">
+        </div>
+        <div class="form-row">
+          <label>Бюджет</label>
+          <input id="m-budget" placeholder="$150 млн">
+        </div>
+        <div class="form-row">
+          <label>Прокатчик</label>
+          <input id="m-distributor" placeholder="Warner Bros.">
+        </div>
+        <div class="form-row">
+          <label>Моя оценка (1–10)</label>
+          <input id="m-rating" type="number" min="1" max="10">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>URL обложки</label>
+        <input id="m-cover" placeholder="covers/br2049.jpg">
+      </div>
+      <div class="form-row">
+        <label>Описание</label>
+        <textarea id="m-desc"></textarea>
+      </div>
+      <div class="form-row">
+        <label>Мой комментарий</label>
+        <textarea id="m-comment"></textarea>
+      </div>
+      <div class="form-grid-3">
+        <div class="form-row">
+          <label>IMDb</label>
+          <input id="m-imdb" type="number" step="0.1">
+        </div>
+        <div class="form-row">
+          <label>RT Critics (%)</label>
+          <input id="m-rt-c" type="number">
+        </div>
+        <div class="form-row">
+          <label>RT Audience (%)</label>
+          <input id="m-rt-a" type="number">
+        </div>
+        <div class="form-row">
+          <label>Metacritic</label>
+          <input id="m-mc" type="number">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="addMovie()">Добавить</button>
+      </div>
+      <div class="item-list" id="movies-list"></div>
+    </div>
+
+    <!-- О себе -->
+    <div class="admin-section">
+      <h2>👤 О себе</h2>
+      <div class="form-row">
+        <label>Имя</label>
+        <input id="a-name">
+      </div>
+      <div class="form-row">
+        <label>Био</label>
+        <textarea id="a-bio"></textarea>
+      </div>
+      <div class="form-row">
+        <label>Факты (по одному на строку)</label>
+        <textarea id="a-facts" style="min-height:120px"></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="saveAbout()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
