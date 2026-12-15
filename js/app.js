@@ -34,11 +34,12 @@ function showSkeletons() {
 
 async function loadData() {
   showSkeletons();
+  const v = Date.now();
   const [g, m, a, s] = await Promise.all([
-    fetch('data/games.json').catch(() => null),
-    fetch('data/movies.json').catch(() => null),
-    fetch('data/about.json').catch(() => null),
-    fetch('data/socials.json').catch(() => null),
+    fetch(`data/games.json?v=${v}`).catch(() => null),
+    fetch(`data/movies.json?v=${v}`).catch(() => null),
+    fetch(`data/about.json?v=${v}`).catch(() => null),
+    fetch(`data/socials.json?v=${v}`).catch(() => null),
   ]);
   games = g?.ok ? await g.json() : [];
   movies = m?.ok ? await m.json() : [];
@@ -74,7 +75,7 @@ function createCard(item, type, index = 0) {
   card.className = 'card';
   card.style.animationDelay = `${Math.min(index * 35, 500)}ms`;
 
-  const cover = item.cover || placeholder(item.title);
+  const cover = item.cover ? `${item.cover}?v=${Date.now()}` : placeholder(item.title);
   const badge = type === 'movie'
     ? `<span class="card-type">${item.type === 'series' ? 'Сериал' : 'Фильм'}</span>`
     : '';
@@ -176,7 +177,7 @@ function renderSocials() {
 /* ===== МОДАЛКА ===== */
 function openModal(item, type) {
   const body = document.getElementById('modal-body');
-  const cover = item.cover || placeholder(item.title);
+  const cover = item.cover ? `${item.cover}?v=${Date.now()}` : placeholder(item.title);
   const ext = item.externalRatings || {};
   const boxes = [];
   if (ext.imdb) boxes.push({ source: 'IMDb', score: ext.imdb });
