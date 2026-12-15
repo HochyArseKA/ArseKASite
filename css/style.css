@@ -127,11 +127,11 @@ body {
 .topbar-actions { display: flex; gap: 10px; align-items: center; }
 
 .tab-description {
-  max-width: 760px;
+  max-width: none;
   color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.55;
-  margin-bottom: 20px;
+  margin: 0 0 20px 0;
   padding-left: 12px;
   border-left: 3px solid var(--accent);
   animation: fadeSlide 0.35s ease;
@@ -143,15 +143,16 @@ body {
   gap: 12px;
   margin-bottom: 20px;
   flex-wrap: wrap;
+  justify-content: space-between;
 }
 
-.toolbar .filters { margin-bottom: 0; }
+.toolbar .filters { margin-bottom: 0; margin-right: auto; }
 
 .search-box {
   display: flex; align-items: center; gap: 8px;
   background: var(--bg-elev2); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 7px 12px;
-  min-width: 240px; flex: 1; max-width: 360px;
+  min-width: 240px; flex: 0 1 320px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -181,11 +182,13 @@ body {
   overflow-y: auto;
   padding: 28px;
   width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .content > * {
   max-width: 1200px;
-  margin-left: auto;
+  margin-left: 0;
   margin-right: auto;
   width: 100%;
 }
@@ -245,8 +248,8 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 18px;
-  max-width: 1200px;   /* или 1240px */
-  margin: 0 auto;      /* центрируем */
+  max-width: none;
+  margin: 0;
 }
 
 /* ============ CARD ============ */
@@ -429,37 +432,6 @@ body {
 }
 .content::-webkit-scrollbar-track, .modal-content::-webkit-scrollbar-track { background: transparent; }
 
-.content > * {
-  max-width: 1200px;
-  margin-left: 0;
-  margin-right: auto;
-  width: 100%;
-}
-.tab-description {
-  max-width: none;
-  margin: 0 0 20px 0;
-  padding-left: 12px;
-  border-left: 3px solid var(--accent);
-}
-.grid {
-  max-width: none;
-  margin: 0;
-}
-
-/* Прижимаем поиск и сортировку к правому краю */
-.toolbar {
-  justify-content: space-between;
-}
-
-.toolbar .filters {
-  margin-right: auto;
-}
-
-/* На всякий случай: поиск и селект не растягиваются */
-.search-box {
-  flex: 0 1 320px;
-}
-
 /* ============ ANIMATED BACKGROUND ============ */
 body::before {
   content: "";
@@ -494,7 +466,6 @@ body::after {
   100% { transform: translate3d(4%, -3%, 0) scale(1); }
 }
 
-/* Светлая тема */
 [data-theme="light"] body::before {
   background:
     radial-gradient(650px 650px at 15% 20%, rgba(47,107,255,0.22), transparent 58%),
@@ -518,6 +489,8 @@ body::after {
   opacity: 0.55;
   letter-spacing: 0.02em;
   transition: opacity 0.2s;
+  margin-top: auto;
+  flex-shrink: 0;
 }
 .site-footer:hover { opacity: 0.85; }
 
@@ -538,16 +511,9 @@ body::after {
   .modal-content { padding: 20px; }
   .modal-hero { flex-direction: column; }
   .modal-hero img { width: 140px; margin: 0 auto; }
-  .toolbar { gap: 8px; }
+  .toolbar { gap: 8px; justify-content: flex-start; }
+  .toolbar .filters { margin-right: 0; }
   .sort-select { flex: 1; }
   .tab-description { font-size: 0.88rem; padding-left: 10px; }
-  .toolbar {
-    justify-content: flex-start;
-  }
-  .toolbar .filters {
-    margin-right: 0;
-  }
-  .search-box {
-    flex: 1 1 100%;
-  }
+  .search-box { flex: 1 1 100%; }
 }
