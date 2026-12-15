@@ -12,12 +12,5 @@
     "url": "https://t.me/username",
     "icon": "fa-brands fa-telegram",
     "color": "#2aabee"
-  },
-  {
-    "name": "Steam",
-    "handle": "nickname",
-    "url": "https://steamcommunity.com/id/nickname",
-    "icon": "fa-brands fa-steam",
-    "color": "#1b9af7"
   }
 ]
