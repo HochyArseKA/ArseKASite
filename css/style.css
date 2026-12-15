@@ -429,15 +429,20 @@ body {
 }
 .content::-webkit-scrollbar-track, .modal-content::-webkit-scrollbar-track { background: transparent; }
 
-/* Центрируем описание внутри секции */
-.tab-description {
-  max-width: 760px;
-  margin-left: auto;
+.content > * {
+  max-width: 1200px;
+  margin-left: 0;
   margin-right: auto;
+  width: 100%;
 }
-
-/* Убираем дублирующее центрирование у сетки */
+.tab-description {
+  max-width: none;
+  margin: 0 0 20px 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+}
 .grid {
+  max-width: none;
   margin: 0;
 }
 
