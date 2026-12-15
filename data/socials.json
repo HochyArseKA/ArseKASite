@@ -12,5 +12,12 @@
     "url": "https://steamcommunity.com/profiles/76561199047213795/",
     "icon": "fa-brands fa-steam",
     "color": "#1b9af7"
+  },
+  {
+    "name": "Telegram",
+    "handle": "ArseKA",
+    "url": "https://t.me/arsekacorner",
+    "icon": "fa-brands fa-telegram",
+    "color": "#2aabee"
   }
 ]
