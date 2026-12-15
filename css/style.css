@@ -460,6 +460,55 @@ body {
   flex: 0 1 320px;
 }
 
+/* ============ ANIMATED BACKGROUND ============ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  background:
+    radial-gradient(600px 600px at 15% 20%, rgba(79,140,255,0.18), transparent 60%),
+    radial-gradient(700px 700px at 85% 30%, rgba(122,92,255,0.14), transparent 60%),
+    radial-gradient(500px 500px at 50% 90%, rgba(46,204,113,0.10), transparent 60%);
+  filter: blur(40px);
+  animation: bgFloat 24s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  pointer-events: none;
+}
+
+@keyframes bgFloat {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  50%  { transform: translate3d(-4%, 3%, 0) scale(1.05); }
+  100% { transform: translate3d(4%, -3%, 0) scale(1); }
+}
+
+/* Светлая тема — те же пятна, но мягче */
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(600px 600px at 15% 20%, rgba(47,107,255,0.14), transparent 60%),
+    radial-gradient(700px 700px at 85% 30%, rgba(122,92,255,0.12), transparent 60%),
+    radial-gradient(500px 500px at 50% 90%, rgba(46,204,113,0.08), transparent 60%);
+  filter: blur(50px);
+}
+
+[data-theme="light"] body::after {
+  background-image:
+    linear-gradient(rgba(20,30,60,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,30,60,0.03) 1px, transparent 1px);
+}
+
 /* ============ MOBILE ============ */
 @media (max-width: 768px) {
   .sidebar { width: 64px; padding: 16px 8px; }
@@ -480,4 +529,13 @@ body {
   .toolbar { gap: 8px; }
   .sort-select { flex: 1; }
   .tab-description { font-size: 0.88rem; padding-left: 10px; }
+  .toolbar {
+    justify-content: flex-start;
+  }
+  .toolbar .filters {
+    margin-right: 0;
+  }
+  .search-box {
+    flex: 1 1 100%;
+  }
 }
