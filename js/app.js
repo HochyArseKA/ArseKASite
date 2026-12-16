@@ -34,17 +34,40 @@ function showSkeletons() {
 
 async function loadData() {
   showSkeletons();
-  const v = Date.now();
+
+  const fetchJson = async (url, fallback) => {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (e) {
+      console.warn(`Не удалось загрузить ${url}:`, e);
+      return fallback;
+    }
+  };
+
   const [g, m, a, s] = await Promise.all([
-    fetch(`data/games.json?v=${v}`).catch(() => null),
-    fetch(`data/movies.json?v=${v}`).catch(() => null),
-    fetch(`data/about.json?v=${v}`).catch(() => null),
-    fetch(`data/socials.json?v=${v}`).catch(() => null),
+    fetchJson('data/games.json', null),
+    fetchJson('data/movies.json', null),
+    fetchJson('data/about.json', null),
+    fetchJson('data/socials.json', null),
   ]);
-  games = g?.ok ? await g.json() : [];
-  movies = m?.ok ? await m.json() : [];
-  about = a?.ok ? await a.json() : {};
-  socials = s?.ok ? await s.json() : [];
+
+  // Если хоть один из основных файлов не загрузился — покажем баннер
+  const failed = [];
+  if (g === null) failed.push('games.json');
+  if (m === null) failed.push('movies.json');
+  if (a === null) failed.push('about.json');
+  if (s === null) failed.push('socials.json');
+
+  if (failed.length) {
+    showLoadErrorBanner(failed);
+  }
+
+  games = g || [];
+  movies = m || [];
+  about = a || {};
+  socials = s || [];
 
   renderAbout();
   renderDescriptions();
@@ -52,6 +75,55 @@ async function loadData() {
   renderMovies();
   renderSocials();
 }
+
+function showLoadErrorBanner(files) {
+  // Создаём баннер один раз
+  if (document.getElementById('load-error-banner')) return;
+
+  const banner = document.createElement('div');
+  banner.id = 'load-error-banner';
+  banner.innerHTML = `
+    <div style="
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--bg-elev); border: 1px solid var(--danger, #e5484d);
+      color: var(--text); padding: 14px 18px; border-radius: 12px;
+      box-shadow: var(--shadow, 0 12px 28px rgba(0,0,0,0.5));
+      display: flex; align-items: center; gap: 12px; z-index: 1000;
+      font-size: 0.86rem; max-width: 90vw;
+      animation: slideUp 0.35s cubic-bezier(.2,.7,.3,1);
+    ">
+      <i class="fa-solid fa-triangle-exclamation" style="color: var(--danger, #e5484d); font-size: 1.1rem;"></i>
+      <div style="flex:1;">
+        <strong style="display:block;">Не удалось загрузить данные</strong>
+        <span style="color: var(--text-muted); font-size: 0.8rem;">
+          ${files.join(', ')} — проверьте подключение или обновите страницу
+        </span>
+      </div>
+      <button onclick="this.parentElement.parentElement.remove(); location.reload();"
+        style="
+          background: transparent; border: 1px solid var(--border);
+          color: var(--text); padding: 6px 12px; border-radius: 8px;
+          cursor: pointer; font-size: 0.8rem;
+        ">Обновить</button>
+      <button onclick="this.parentElement.parentElement.remove();"
+        style="
+          background: transparent; border: none; color: var(--text-muted);
+          cursor: pointer; font-size: 1.1rem; padding: 4px;
+        ">×</button>
+    </div>
+  `;
+  document.body.appendChild(banner);
+}
+
+// Анимация для баннера — добавь в CSS или сюда
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+`;
+document.head.appendChild(style);
 
 function renderAbout() {
   document.getElementById('about-name').textContent = about.name || 'Имя не задано';
@@ -257,6 +329,34 @@ const escAttr = esc;
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   loadData();
+
+  // Если пришли с 404-страницы с ?q=...
+  const urlParams = new URLSearchParams(location.search);
+  const initialQuery = urlParams.get('q');
+  if (initialQuery) {
+    // Ищем по всем вкладкам — переключаем на игры, если там есть совпадения,
+    // иначе на фильмы
+    const q = initialQuery.toLowerCase();
+    const gameMatches = games.some(g => g.title.toLowerCase().includes(q));
+    const movieMatches = movies.some(m => m.title.toLowerCase().includes(q));
+
+    if (gameMatches || !movieMatches) {
+      // Переключаем на игры
+      document.querySelector('.nav-item[data-tab="games"]')?.click();
+      gamesSearch = initialQuery;
+      const input = document.getElementById('games-search');
+      if (input) { input.value = initialQuery; }
+      document.getElementById('games-search-clear')?.classList.add('visible');
+      renderGames();
+    } else {
+      document.querySelector('.nav-item[data-tab="movies"]')?.click();
+      moviesSearch = initialQuery;
+      const input = document.getElementById('movies-search');
+      if (input) { input.value = initialQuery; }
+      document.getElementById('movies-search-clear')?.classList.add('visible');
+      renderMovies();
+    }
+  }
 
   const titles = { about: 'Обо мне', games: 'Игры', movies: 'Фильмы и сериалы', socials: 'Соцсети' };
   document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {

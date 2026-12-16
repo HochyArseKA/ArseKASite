@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Страница не найдена</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    (function(){
+      document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root, [data-theme="dark"] {
+      --bg: #0b0d10; --bg-elev: #12151a; --bg-elev2: #1a1e25;
+      --text: #eef1f5; --text-muted: #8b93a1; --border: #232830;
+      --accent: #4f8cff; --accent-soft: rgba(79,140,255,0.12);
+      --shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6f9; --bg-elev: #ffffff; --bg-elev2: #eef1f5;
+      --text: #14181f; --text-muted: #5b6472; --border: #dfe3ea;
+      --accent: #2f6bff; --accent-soft: rgba(47,107,255,0.1);
+      --shadow: 0 30px 60px rgba(20,30,60,0.14);
+    }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px; transition: background 0.35s, color 0.35s;
+    }
+    .error-card {
+      max-width: 560px; width: 100%; text-align: center;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 20px; padding: 48px 32px;
+      box-shadow: var(--shadow);
+      animation: pop 0.4s cubic-bezier(.2,.7,.3,1);
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.94) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .error-code {
+      font-size: 5.5rem; font-weight: 800; line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--accent), #7a5cff);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; margin-bottom: 8px;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .error-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
+    .error-text { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 28px; }
+    .error-icon {
+      width: 72px; height: 72px; margin: 0 auto 20px;
+      border-radius: 50%; background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: 1.8rem;
+    }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-size: 0.92rem;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text); transition: all 0.2s;
+    }
+    .btn:hover { background: var(--bg-elev2); transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+    .search-mini {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg-elev2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 12px; margin: 0 auto 24px;
+      max-width: 320px;
+    }
+    .search-mini i { color: var(--text-muted); font-size: 0.85rem; }
+    .search-mini input {
+      background: transparent; border: none; outline: none;
+      color: var(--text); font-size: 0.9rem; width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-card">
+    <div class="error-icon"><i class="fa-solid fa-compass"></i></div>
+    <div class="error-code">404</div>
+    <h1 class="error-title">Страница не найдена</h1>
+    <p class="error-text">
+      Похоже, такой страницы здесь нет. Возможно, ссылка устарела или в адресе опечатка.
+    </p>
+    <div class="search-mini">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="q" type="text" placeholder="Поиск по сайту..." autocomplete="off">
+    </div>
+    <div class="actions">
+      <a href="/" class="btn btn-primary"><i class="fa-solid fa-house"></i> На главную</a>
+      <a href="/#games" class="btn"><i class="fa-solid fa-gamepad"></i> Игры</a>
+      <a href="/#movies" class="btn"><i class="fa-solid fa-film"></i> Фильмы</a>
+    </div>
+  </div>
+  <script>
+    // Переход к поиску на главной
+    document.getElementById('q').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const q = e.target.value.trim();
+        if (q) location.href = '/?q=' + encodeURIComponent(q);
+      }
+    });
+  </script>
+</body>
+</html>
