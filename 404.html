@@ -100,9 +100,9 @@
       <input id="q" type="text" placeholder="Поиск по сайту..." autocomplete="off">
     </div>
     <div class="actions">
-      <a href="/" class="btn btn-primary"><i class="fa-solid fa-house"></i> На главную</a>
-      <a href="/#games" class="btn"><i class="fa-solid fa-gamepad"></i> Игры</a>
-      <a href="/#movies" class="btn"><i class="fa-solid fa-film"></i> Фильмы</a>
+      <a href="./" class="btn btn-primary"><i class="fa-solid fa-house"></i> На главную</a>
+      <a href="./#games" class="btn"><i class="fa-solid fa-gamepad"></i> Игры</a>
+      <a href="./#movies" class="btn"><i class="fa-solid fa-film"></i> Фильмы</a>
     </div>
   </div>
   <script>
@@ -110,7 +110,7 @@
     document.getElementById('q').addEventListener('keydown', e => {
       if (e.key === 'Enter') {
         const q = e.target.value.trim();
-        if (q) location.href = '/?q=' + encodeURIComponent(q);
+        if (q) location.href = './?q=' + encodeURIComponent(q);
       }
     });
   </script>
