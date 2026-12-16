@@ -505,6 +505,30 @@ body::after {
   flex-direction: column;
 }
 
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 24px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--text);
+  transition: opacity 0.2s;
+}
+.sidebar-logo:hover { opacity: 0.85; }
+
+.logo-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(79,140,255,0.35);
+  transition: transform 0.25s cubic-bezier(.2,.7,.3,1);
+}
+.sidebar-logo:hover .logo-img { transform: scale(1.06) rotate(-3deg); }
+
 /* ============ MOBILE ============ */
 @media (max-width: 768px) {
   .sidebar { width: 64px; padding: 16px 8px; }
