@@ -76,6 +76,18 @@ async function loadData() {
   renderSocials();
 }
 
+function switchTab(tab) {
+  const btn = document.querySelector(`.nav-item[data-tab="${tab}"]`);
+  if (!btn) return;
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab)?.classList.add('active');
+
+  const titles = { about: 'Обо мне', games: 'Игры', movies: 'Фильмы и сериалы', socials: 'Соцсети' };
+  document.getElementById('page-title').textContent = titles[tab] || '';
+}
+
 function showLoadErrorBanner(files) {
   // Создаём баннер один раз
   if (document.getElementById('load-error-banner')) return;
@@ -330,6 +342,16 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   loadData();
 
+  // Хеш → вкладка
+  function applyHash() {
+    const hash = location.hash.replace('#', '');
+    if (['about', 'games', 'movies', 'socials'].includes(hash)) {
+      switchTab(hash);
+    }
+  }
+  applyHash();
+  window.addEventListener('hashchange', applyHash);
+
   // Если пришли с 404-страницы с ?q=...
   const urlParams = new URLSearchParams(location.search);
   const initialQuery = urlParams.get('q');
@@ -361,12 +383,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const titles = { about: 'Обо мне', games: 'Игры', movies: 'Фильмы и сериалы', socials: 'Соцсети' };
   document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
       const tab = btn.dataset.tab;
-      document.getElementById('tab-' + tab).classList.add('active');
-      document.getElementById('page-title').textContent = titles[tab];
+      switchTab(tab);
+      history.replaceState(null, '', '#' + tab);
     });
   });
 
