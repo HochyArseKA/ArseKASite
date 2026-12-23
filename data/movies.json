@@ -21,5 +21,28 @@
       },
       "metacritic": 9.3
     }
+  },
+  {
+    "id": "lord_of_the_rings_two_towers",
+    "title": "Властелин колец: Две крепости",
+    "type": "movie",
+    "cover": "covers/lord_of_the_rings_two_towers.jpg",
+    "year": 2002,
+    "director": "Питер Джексон",
+    "budget": "94 млн $",
+    "boxOffice": "945 185 917 $",
+    "runtime": 179,
+    "distributor": "New Line Cinema",
+    "myRating": 10,
+    "myComment": "По сравнению с первой частью, у этого фильма был конкретный конец (победили в битве за Рохан). Единственным минусом остаётся большой хронометраж, но он незначителен",
+    "description": "Голлум ведет хоббитов в Мордор, а великие армии готовятся к битве. Вторая часть трилогии, два «Оскара»",
+    "externalRatings": {
+      "imdb": 8.8,
+      "rottenTomatoes": {
+        "critics": 95,
+        "audience": 95
+      },
+      "metacritic": 9.3
+    }
   }
 ]
