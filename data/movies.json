@@ -44,5 +44,28 @@
       },
       "metacritic": 9.3
     }
+  },
+  {
+    "id": "lord_of_the_rings_return_of_the_king",
+    "title": "Властелин колец: Возвращение короля",
+    "type": "movie",
+    "cover": "covers/lord_of_the_rings_return_of_the_king.jpg",
+    "year": 2003,
+    "director": "Питер Джексон",
+    "budget": "94 млн $",
+    "boxOffice": "1 149 453 674 $",
+    "runtime": 201,
+    "distributor": "New Line Cinema",
+    "myRating": 10,
+    "myComment": "Как и вторая часть, этот фильм оказался бесподобен, однако его хронометраж ещё сильнее увеличился аж до 3,5 часов, что невелируется плюсами произведения",
+    "description": "Арагорн штурмует Мордор, а Фродо устал бороться с чарами кольца. Эффектный финал саги, собравший 11 «Оскаров»",
+    "externalRatings": {
+      "imdb": 9,
+      "rottenTomatoes": {
+        "critics": 94,
+        "audience": 86
+      },
+      "metacritic": 9.4
+    }
   }
 ]
